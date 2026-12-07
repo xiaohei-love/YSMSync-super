@@ -1,0 +1,48 @@
+# Model synchronization rate limiting
+model-sync:
+  # Per-player bandwidth limit in Mbps (0 = unlimited)
+  per-player-rate-limit-mbps: 8.0
+  # Global total bandwidth limit in Mbps across all players (0 = unlimited)
+  global-rate-limit-mbps: 40.0
+
+# Default model/texture for auto-correction when a player's selection is invalid
+model-defaults:
+  # Model ID to fall back to (must be a loaded model)
+  model-id: "default"
+  # Texture name to fall back to (must exist on the model)
+  texture: "default"
+
+# Web model portal. Put this behind a Baota HTTPS reverse proxy before exposing
+# it to the public Internet.
+web-portal:
+  # 网页标题，会同时显示在浏览器标签、顶部命令栏和首屏字标上。
+  # 可以写成服务器名，例如 "星辰聚落 模型中心"。
+  title: "YSMSync 模型中心"
+  enabled: true
+  host: "0.0.0.0"
+  port: 25584
+  sync-check-interval-seconds: 30
+  max-upload-bytes: 16777216
+  # Accounts allowed to administer (including deleting) portal-uploaded models.
+  admin-users:
+    - admin
+
+# 原生 YSM 通道（yes_steve_model:2_6_0）排障开关。正常情况保持默认。
+network:
+  # 逐包打印发出的 YSM 负载（framing / 大小 / 首字节），用于确认服务端到底
+  # 发了什么、有没有被错误封装。排障完请关掉，否则日志会比较大。
+  debug-payloads: false
+  # auto = 按客户端品牌逐玩家选择封装（Fabric 加 VarInt 长度前缀，
+  # NeoForge 用裸包）。只有在代理吞掉 minecraft:brand、品牌不可信时，
+  # 才临时强制所有玩家使用同一种封装来验证问题：
+  #   fabric   -> 全部按 Fabric 封装
+  #   neoforge -> 全部按 NeoForge 封装
+  framing-override: auto
+  # 模型目录（Packet 03）写法：
+  #   auto     -> 官方 YSM 2.6.5（NeoForge/Forge，裸包封装）用官方写法，
+  #               其它（Fabric / OpenYSM）用 OpenYSM 写法
+  #   official -> 强制官方写法（条目固定 0/0/1，且不下发包元数据）
+  #   openysm  -> 强制 OpenYSM 写法（条目带认证/内置皮肤/版本号，并下发资源包）
+  # 官方客户端对包元数据的解析与 OpenYSM 不一致，若 NeoForge 玩家模型列表为空，
+  # 先确认这一项是 auto。
+  catalog-compat: auto

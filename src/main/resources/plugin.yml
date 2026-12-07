@@ -1,0 +1,13 @@
+name: YSMSync
+version: '${version}'
+main: moe.meowrealms.ysmsync.YSMSyncMain
+api-version: '26.2'
+authors: [ chatgpt, memzgbl, BaiLanYaQWQ ]
+description: Yes Steve Model synchronization for Fabric and NeoForge clients on Paper 26.2+.
+softdepend: [ Images ]
+folia-supported: true
+
+permissions:
+  ysmsync.commands.reloadmodels:
+    description: Allows reloading YSMSync YSM models
+    default: op
